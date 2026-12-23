@@ -39,8 +39,7 @@ A clean, Google Keep–inspired notes application built with React and Vite. Cre
 ### Installation
 
 ```bash
-git clone https://github.com/prasannakumar92046-glitch/Note_app
-cd notesapp
+git clone https://github.com/prasannakumar92046-glitch/Note_app 
 npm install
 npm run dev
 ```
