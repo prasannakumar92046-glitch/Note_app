@@ -1,0 +1,501 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #117fee !important;
+  color:#f4f8fd;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.keep {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: 64px 1fr;
+  height: 100vh;
+  background: #e8eaf0;
+}
+
+.topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: #f4f4f5;
+  border-bottom: 1px solid #3c4043;
+  color: black;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 228px;
+  font-size: 22px;
+  font-weight: 500;
+  color: #000000;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fbbc04;
+}
+
+.logo img {
+  width: 85%;
+  height: 80%;
+  object-fit: cover;
+}
+
+.search {
+  flex: 1;
+  max-width: 720px;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #000000;  
+  border-radius: 8px;
+  background: #fffdfd;
+  color: #04080c;
+  font-size: 16px;
+  outline: none;
+}
+
+.search:focus {
+  border: 2px solid #1a73e8;  
+}
+
+.search::placeholder {
+  color: #000000;
+}
+
+.sidebar {
+  min-height: 0;
+  padding: 8px 0;
+  background: #fbfbfd;
+}
+
+.keep .nav-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  padding: 0 24px 0 28px;
+  border: none;
+  border-radius: 0 24px 24px 0;
+  background: transparent;
+  color: #000000;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.keep .nav-item:hover {
+  background: #f3c757;
+}
+
+.keep .nav-item.active {
+  background: #7ee3f7;
+  color: #000000;
+}
+
+.main {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 24px 96px;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Notes grid */
+.grid,
+.main > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  max-width: 1100px;
+  margin: 8px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card,
+.main li {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  max-width: 900px;        
+  min-width: 0;            
+  min-height: 80px;        
+  box-sizing: border-box;  
+  padding: 15px 15px;
+  border: 1px solid #d5dde6;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.card-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 500;
+  color: #000000;
+}
+
+.card-body {
+  flex: 1;
+  margin: 0;
+  color: #000000;
+  font-size: 14px;
+  line-height: 1.5; 
+  overflow: hidden;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.card-thumb {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.empty {
+  margin-top: 120px;
+  text-align: center;
+  color: #9aa0a6;
+  font-size: 18px;
+}
+
+/* Floating + button */
+.keep .fab {
+  position: fixed;
+  right: 32px;
+  bottom: 40px;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #fbbc04;
+  color: #202124;
+  font-size: 30px;
+  line-height: normal;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  text-align: center;
+}
+
+.keep .fab:hover {
+  background: #fcc934;
+  box-shadow: 0px 0px 2px whitesmoke;
+}
+
+/* Full-area editor */
+.editor {
+  display: flex;
+  flex-direction: column; 
+  height: 100%;
+  min-height: 0;
+  padding: 24px 22px;
+  background: #ffffff;
+}
+
+.editor h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #000000;
+}
+
+.editor input[type="text"] {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid #000000;
+  background: transparent;
+  color: #000000;
+  font: inherit;
+  font-size: 22px;
+  outline: none;
+}
+
+.editor textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 400px;
+  margin-bottom: 12px;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  color: #000000;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+}
+
+.editor input::placeholder,
+.editor textarea::placeholder {
+  color: #000000;
+}
+
+.attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.attachments img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #f9fafb;
+}
+
+.attachments .file-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid #5f6368;
+  border-radius: 6px;
+  color: #000000;
+  font-size: 13px;
+}
+
+.attachments .file-chip button {
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  color: #f28b82;
+  cursor: pointer;
+}
+
+.editor .toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #3c4043;
+}
+
+.editor .toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #5f6368;
+  border-radius: 4px;
+  color: #000000;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.editor .toolbar label:hover {
+  background: #c2cce9;
+}
+
+.editor .toolbar input[type="file"] {
+  display: none;
+}
+
+/* Buttons */
+.keep button {
+  padding: 8px 16px;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  background: transparent;
+  color: #000000;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.keep button:hover {
+  background: #ffa2a2;
+}
+
+.keep button.primary {
+  background: #fbbc04;
+  border-color: #000000;
+  color: #000000;
+  font-weight: 500;
+}
+
+.keep button.primary:hover {
+  background: hsl(117, 92%, 54%);
+}
+
+.keep button.danger {
+  color: #f28b82;
+}
+
+.keep button.danger:hover {
+  background: #3c2a2a;
+}
+
+/* View switcher bar */
+.view-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 1100px;
+  margin: 0 auto 8px;
+}
+
+.cols-select {
+  margin-left: auto;
+  padding: 6px 10px;
+  border: 1px solid #5f6368;
+  border-radius: 4px;
+  background: #e4eae5;
+  color: #000000;
+  font: inherit;
+  font-size: 13px;
+}
+
+/* Section headings */
+.section-title {
+  max-width: 1100px;
+  margin: 20px auto 8px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #000000;
+}
+
+/* Icon buttons (pin / edit / delete / view toggle) */
+.keep .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #9aa0a6;
+  cursor: pointer;
+}
+
+.keep .icon-btn:hover {
+  background: #3c4043;
+  color: #e8eaed;
+}
+
+.keep .icon-btn.active {
+  color: #060606;
+  background: #81f6c1;
+}
+
+.keep .icon-btn.danger:hover {
+  color: #f28b82;
+  background: #3c2a2a;
+}
+
+.card-actions {
+  gap: 1px;
+}
+
+/* Fixed column counts */
+.grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* List view: one full-width card per row */
+.grid.view-list {
+  grid-template-columns: 1fr;
+  max-width: 1000px;
+}
+
+.grid.view-list .card {
+  flex-direction: row;
+  align-items: center;
+  min-height: 0;
+}
+
+.grid.view-list .card-title {
+  max-width: 140px;
+  flex: 0 0 150px;
+}
+
+.grid.view-list .card-body {
+  flex: 1;
+  white-space: nowrap;
+  line-clamp: 1;
+  -webkit-line-clamp: 1;
+  display: block;
+}
+
+.grid.view-list .card-thumb {
+  width: 48px;
+  height: 48px;
+}
+
+.attach-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 37px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.attach-btn:hover,
+.attach-btn:focus-within {
+  background: #e8eaed;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
