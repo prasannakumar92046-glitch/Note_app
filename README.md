@@ -13,7 +13,7 @@ A clean, Google Keep–inspired notes application built with React and Vite. Cre
 ![Notes in grid view](src/assets/screenshots/home1.png)
 
 ### Trash
-![Trash page](screenshots/trash.png)
+![Trash page](src/assets/screenshots/trash.png)
 
 ## Features
 
