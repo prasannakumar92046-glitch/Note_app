@@ -4,11 +4,16 @@ A clean, Google Keep–inspired notes application built with React and Vite. Cre
 
 ## Live Demo
 
-> Coming soon — add your deployed link here.
+>https://notepadapp-nine.vercel.app/
 
 ## Screenshot
 
-> Add a screenshot of the home screen here once deployed.
+> ### Notes (grid view)
+![Notes in grid view](screenshots/home.png)
+![Notes in grid view](screenshots/home1.png)
+
+### Trash
+![Trash page](screenshots/trash.png)
 
 ## Features
 
